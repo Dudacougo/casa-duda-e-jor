@@ -295,7 +295,7 @@ function openForm(c,d={},id=null){
 }
 const close=()=>{$("#modal").classList.remove("on");F=null};
 async function save(c,data,id){
-  if(!db){toast("Entrem com a senha da casa pra salvar.");return false}
+  if(!db){toast(S.err||"Ainda carregando, tenta de novo em um segundinho.");return false}
   try{if(id)await db.collection(c).doc(id).update(data);else await db.collection(c).add({...data,criado:Date.now()});return true}
   catch(e){toast(e&&e.code==="auth"?"Precisa da senha da casa pra salvar.":"Não deu pra salvar agora. Confiram a internet e tentem de novo.");return false}
 }
@@ -303,7 +303,7 @@ function askGasto(i){toast("Comprado! Bora anotar antes que a fatura lembre por 
 $("#mf").addEventListener("submit",async e=>{e.preventDefault();if(!F)return;const fd=new FormData(e.target),btn=e.submitter;if(btn)btn.disabled=true;let ok=false;
   if(F.c==="_link"){close();return fromLink(String(fd.get("u")||"").trim())}
   if(F.c==="_gift"){ok=await save("itens",{ganhamos:true,deQuem:String(fd.get("deQuem")).trim(),dataGanho:fd.get("dataGanho")||today(),agradeci:false},F.id);if(ok){close();toast("Oba! Mais um presente na conta.")}}
-  else if(F.c==="_meta"){if(db){try{await db.doc("config/geral").set({...S.config,meta:money(fd.get("meta"))||30000,prazo:fd.get("prazo")||"2027-12"});ok=true;close();toast("Meta atualizada!")}catch(_){toast("Não deu pra salvar a meta.")}}else toast("Entrem com a senha da casa pra salvar.")}
+  else if(F.c==="_meta"){if(db){try{await db.doc("config/geral").set({...S.config,meta:money(fd.get("meta"))||30000,prazo:fd.get("prazo")||"2027-12"});ok=true;close();toast("Meta atualizada!")}catch(_){toast("Não deu pra salvar a meta.")}}else toast(S.err||"Ainda carregando, tenta de novo em um segundinho.")}
   else{const o={};for(const[k,,t]of SCHEMA[F.c]){let v=fd.get(k)??"";if(t==="money")v=money(v);if(t==="num")v=Math.max(1,parseInt(v)||1);o[k]=typeof v==="string"?v.trim():v}
     if(F.c==="gastos"&&!o.inicio)o.inicio=(o.data||today()).slice(0,7);
     if(F.c==="itens"&&!F.id){const d=S.itens.find(x=>parecido(x,o));if(d){if(btn)btn.disabled=false;return openDup(d,o,true)}}
@@ -315,7 +315,7 @@ $("#mf").addEventListener("submit",async e=>{e.preventDefault();if(!F)return;con
 function dupCard(x,lab){return `<div class="it"><span class="tag" style="align-self:flex-start">${lab}</span><div class="nm">${esc(x.nome)}</div><div class="meta">${esc([x.loja,RN[x.comodo],ST[x.status]].filter(Boolean).join(" · "))}</div><div class="price">${x.preco?brl(money(x.preco)):"sem preço"}</div></div>`}
 function openDup(a,b,novo){F={c:"_dup",a,b,novo};$("#mt").textContent=novo?"Opa, déjà vu!":"Será que é gêmeo?";
   $("#mf").innerHTML=`<p class="full how" style="margin:0">${novo?"Parece que esse item já tá na lista. Qual fica?":"Esses dois parecem ser a mesma coisa. Só tem espaço pra um?"}</p><div class="full dups">${dupCard(a,novo?"Já estava na lista":"Item 1")}${dupCard(b,novo?"O novo":"Item 2")}</div><div class="act"><button type="button" class="btn soft" data-act="dk" data-k="a">Fica o ${novo?"que já tinha":"item 1"}</button><button type="button" class="btn soft" data-act="dk" data-k="b">Fica o ${novo?"novo":"item 2"}</button><button type="button" class="btn line" data-act="dk" data-k="both">São diferentes, manter os dois</button></div>`;show()}
-async function addTo(c,o){if(!db){toast("Entrem com a senha da casa pra salvar.");return null}try{return await db.collection(c).add({...o,criado:Date.now()})}catch(e){toast("Não deu pra salvar agora. Tente de novo.");return null}}
+async function addTo(c,o){if(!db){toast(S.err||"Ainda carregando, tenta de novo em um segundinho.");return null}try{return await db.collection(c).add({...o,criado:Date.now()})}catch(e){toast("Não deu pra salvar agora. Tente de novo.");return null}}
 async function ignorar(x,y){try{await db.doc("config/geral").set({...S.config,ignorados:[...(S.config.ignorados||[]),pairKey(x,y)]})}catch(_){toast("Não deu pra salvar.")}}
 
 /* ----- link -> item ----- */
