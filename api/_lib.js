@@ -1,7 +1,12 @@
 const crypto = require("crypto");
 
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Aceita qualquer prefixo que a Vercel der (KV_, STORAGE_, UPSTASH_REDIS_...).
+const envFim = (fim) => {
+  const k = Object.keys(process.env).find((n) => n.endsWith(fim) && !n.includes("READ_ONLY") && process.env[n]);
+  return k ? process.env[k] : "";
+};
+const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || envFim("REST_API_URL") || envFim("REDIS_REST_URL");
+const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || envFim("REST_API_TOKEN") || envFim("REDIS_REST_TOKEN");
 const COLS = ["itens", "gastos", "mudanca", "caixinha"];
 
 async function redis(cmds) {
