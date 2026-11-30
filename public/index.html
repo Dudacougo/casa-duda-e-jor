@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa da Duda e da Jor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: engraçadinho e carinhoso, um caderno de casal com piadinhas
+   IDEA: as fitas de cor da paleta delas, viradas em cartões tortinhos
+   PICTURE: três cartões-fita inclinados no topo, medalhas no porquinho
+   COLOUR and TYPE: bordô dominante, peônia de apoio, pistache, fúcsia e laranja-sangue de destaque; Krona One + Nunito
+   LAYOUT: menu lateral bordô de 5 partes (barra embaixo no celular), uma coisa por tela */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1d0a10);--ink:light-dark(#4a0316,#fbe3ec);--mute:light-dark(#6e3344,#dcb3c1);--line:light-dark(#f0e1e7,#4a1a27);
+--moss:light-dark(#770523,#fad2e1);--mossD:light-dark(#770523,#fad2e1);--onMoss:light-dark(#fad2e1,#1d0a10);
+--pink:light-dark(#fad2e1,#3d1522);--pink2:light-dark(#f6bcd1,#56202f);--pinkInk:light-dark(#b8104f,#ff8ab8);--card:light-dark(#ffffff,#2a0f17);
+--pist:#d0d996;--fuch:#d81a67;--orange:#dd4e28;--burg:#770523;--peony:#fad2e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Krona One",Nunito,sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance;color:var(--mossD)}
+h1{font-size:clamp(24px,3.4vw,36px)}h2{font-size:clamp(20px,2.6vw,26px)}h3{font-size:16px}
+a{color:inherit}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside{background:var(--burg);color:var(--peony);padding:28px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{font:400 18px/1.3 "Krona One",sans-serif;padding:0 12px 20px}.brand small{display:block;font:600 14px Nunito,sans-serif;opacity:.85;margin-top:6px}
+.nav{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font-weight:700;min-height:24px;position:relative}
+.nav:hover{background:rgb(255 255 255/.12)}.nav[aria-current=page]{background:var(--peony);color:var(--burg)}
+.nav:focus-visible,.btn:focus-visible,.chip:focus-visible,.tile:focus-visible,input:focus-visible,select:focus-visible,.seg button:focus-visible{outline:3px solid var(--pinkInk);outline-offset:2px}
+.nav em{font-style:normal;font-size:12px;font-weight:800;background:var(--peony);color:var(--burg);border-radius:99px;padding:0 8px;margin-left:auto}
+main{padding:clamp(22px,4vw,48px) max(4vw,16px) 120px;max-width:1080px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:6px}
+.how{color:var(--mute);margin:8px 0 22px;max-width:62ch}
+.btn{font:800 15px Nunito,sans-serif;min-height:46px;padding:0 20px;border-radius:99px;border:0;background:#b8104f;color:#fff;cursor:pointer}
+.btn.soft{background:var(--pink);color:var(--mossD)}.btn.pist{background:var(--pist);color:var(--burg)}.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:11px}
+.btn.line{background:transparent;color:var(--mossD);border:2px solid var(--line)}.btn:disabled{opacity:.6}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 30px}
+.tile{all:unset;cursor:pointer;background:var(--peony);color:var(--burg);border-radius:36px;padding:24px 26px;display:flex;flex-direction:column;gap:6px;min-height:170px;transform:rotate(-1.4deg);transition:transform .25s}
+.tile:nth-child(2){background:var(--pist);transform:rotate(1.2deg)}.tile:nth-child(3){background:var(--burg);color:var(--peony);transform:rotate(-.6deg)}.tile:nth-child(3) .lab{color:#ffb39e}
+.tile:hover,.tile:focus-visible{transform:rotate(0) scale(1.02)}
+.tile .lab{font-weight:800;font-size:15px}
+.tile b{font:400 clamp(22px,2.8vw,30px)/1.1 "Krona One",sans-serif;white-space:nowrap}
+.tile span:last-child{font-size:15px;font-weight:600;margin-top:auto}
+.tile .bar{background:rgb(255 255 255/.55)}.tile .bar i{background:var(--burg)}
+.bar{display:block;height:12px;border-radius:99px;background:light-dark(#ffffff,#20241b);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--fuch));border-radius:99px;transition:width .7s}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.room{all:unset;cursor:pointer;border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.room:hover,.room:focus-visible{border-color:var(--fuch);transform:rotate(-.8deg)}.room{transition:transform .2s}.room:focus-visible{outline:3px solid var(--pinkInk)}
+.room strong{font:400 15px/1.3 "Krona One",sans-serif;color:var(--mossD)}.room small{color:var(--mute);font-size:14px;font-weight:600}.room .bar{background:var(--pink)}
+.back{all:unset;cursor:pointer;color:var(--moss);font-weight:800;padding:8px 0;min-height:36px;display:inline-flex;align-items:center}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.it{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.it.st-comprado{border-color:var(--pist)}.it.st-presente{border-color:var(--pink2)}
+.it .nm{font-weight:800;font-size:17px;line-height:1.3}.it .nm a{text-decoration-color:var(--pink2);text-decoration-thickness:3px;text-underline-offset:3px}
+.it .meta{font-size:14px;color:var(--mute);font-weight:600}.it .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.price{font:800 19px Nunito,sans-serif;color:var(--mossD);white-space:nowrap}
+.tag{font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;background:var(--pink);color:var(--burg);white-space:nowrap}
+.seg{display:inline-grid;grid-auto-flow:column;background:light-dark(#f7eef1,#3a1520);border-radius:12px;padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;font-weight:800;font-size:13px;padding:8px 11px;border-radius:9px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--burg);color:var(--peony)}.seg button.co[aria-pressed=true]{background:var(--pist);color:var(--burg)}.seg button.pr[aria-pressed=true]{background:#b8104f;color:#fff}
+.icons{display:flex;gap:2px}.icon{all:unset;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--mute)}.icon:hover,.icon:focus-visible{background:var(--pink);color:var(--mossD)}
+.subtabs{display:flex;gap:8px;margin:4px 0 22px;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;font-weight:800;padding:10px 18px;border-radius:99px;background:var(--pink);color:var(--mossD)}.chip[aria-pressed=true]{background:var(--burg);color:var(--peony)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--pink);border-radius:20px;padding:16px 18px}.stat b{display:block;font:400 22px/1.2 "Krona One",sans-serif;color:var(--mossD);white-space:nowrap}.stat span{font-size:14px;color:var(--ink);font-weight:600}
+.list{display:grid;gap:10px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.ln.g4{grid-template-columns:minmax(0,1fr) auto auto auto}
+.ln .t{font-weight:800}.ln .s{font-size:14px;color:var(--mute)}.ln .v{text-align:right;white-space:nowrap}.ln .v b{display:block;font:800 18px Nunito,sans-serif;color:var(--mossD)}.ln .v small{color:var(--mute);font-size:13px}
+.note{background:light-dark(#eef0d2,#2f2a14);color:var(--mossD);border-radius:16px;padding:14px 18px;margin-bottom:20px;font-weight:700}
+.hbars{display:grid;gap:8px;margin-bottom:26px}.hb{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.hb .tr{height:12px;background:var(--pink);border-radius:99px;overflow:hidden}.hb .tr i{display:block;height:100%;background:var(--fuch);border-radius:99px}.hb span:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.jar{background:var(--pink);border-radius:28px;padding:26px;margin-bottom:20px}
+.jar .bigv{font:400 clamp(32px,6vw,52px)/1.1 "Krona One",sans-serif;color:var(--mossD);white-space:nowrap}
+.jar .bar{height:22px;margin:16px 0 8px}
+.empty{background:var(--pink);border-radius:22px;padding:30px;text-align:center;color:var(--mute)}.empty h3{margin-bottom:6px}
+.banner{background:var(--pink);border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:15px}
+.fab{background:#b83a18!important;color:#fff!important;position:fixed;right:24px;bottom:24px;z-index:6;box-shadow:0 8px 24px rgb(40 50 20/.25);border-radius:99px;min-height:56px;padding:0 24px;font-size:16px}
+.recent h3{margin:0 0 12px}
+.ph{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;border:2px solid var(--line);flex:none}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:26px}
+.medal{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;text-align:center;display:grid;gap:4px;justify-items:center}
+.medal svg{width:64px;height:72px}.medal b{font-size:14px;line-height:1.25}.medal small{font-size:13px;color:var(--mute);line-height:1.3;font-weight:600}
+.medal.off{border-style:dashed;background:light-dark(#fbf8f9,#241016)}.medal.off b{color:var(--mute)}.medal.on{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.8)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+.crown{background:var(--pist);color:var(--burg);border-radius:22px;padding:16px 20px;margin-bottom:20px;font-weight:800}
+.dups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.dups .it{padding:12px}
+.modal{position:fixed;inset:0;background:rgb(40 4 16/.5);display:none;place-items:center;z-index:20;padding:16px}.modal.on{display:grid}
+.sheet{background:var(--card);border-radius:24px;padding:24px;width:min(560px,100%);max-height:92vh;overflow:auto}
+.sheet form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}.sheet label{display:grid;gap:4px;font-size:14px;font-weight:800;color:var(--mossD)}
+.sheet .full{grid-column:1/-1}.sheet .act{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+input,select{font:16px Nunito,sans-serif;min-height:46px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--mossD);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:800;z-index:30;display:none;max-width:90vw}
+.guest aside,.guest .fab,.guest .hide-guest{display:none!important}.guest .app{grid-template-columns:minmax(0,1fr)}.guest main{margin:0 auto}
+@media(max-width:900px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.big3{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
+@media(max-width:760px){
+.app{grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px;gap:2px;z-index:10;justify-content:space-around}
+.brand{display:none}.nav{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;flex:1;text-align:center;justify-content:center;align-items:center}.nav em{position:absolute;top:2px;right:calc(50% - 26px);margin:0}
+.fab{bottom:86px;right:16px}.toast{bottom:150px}.items,.stats{grid-template-columns:minmax(0,1fr)}.sheet form{grid-template-columns:minmax(0,1fr)}
+.ln,.ln.g4{grid-template-columns:minmax(0,1fr) auto}.ln .icons,.ln .btn{grid-column:1/-1;justify-self:end}.ln .icons{margin-top:-6px}}
+@media(max-width:420px){.rooms{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i,.tile,.room{transition:none}.medal.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side"></aside>
+<main><div id="status"></div><section id="view"></section></main>
+</div>
+<button class="btn fab" id="fab" data-act="paste">+ Colar link</button>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet"><h2 id="mt"></h2><form id="mf"></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const ROOMS=[["sala","Sala"],["cozinha","Cozinha"],["servico","Área de serviço"],["banho1","Banheiro 1"],["banho2","Banheiro 2"],["quarto","Quarto do casal"],["escritorio","Escritório"],["varanda","Varanda"],["geral","Geral"],["extras","Extras e bobeirinhas"]];
+const RN=Object.fromEntries(ROOMS);
+const WHO=["Duda","Jordana","Nós duas"],PAY=["Crédito","Pix","Débito","Dinheiro","Boleto"];
+const MUDCAT=["Caução","Frete","1º aluguel","Taxa de contrato","Vistoria","Pintura e reparos","Chaveiro","Instalação de internet","Outros"];
+const ST={falta:"Falta",comprado:"Comprado",presente:"Presente"};
+const IC={inicio:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',casa:'<path d="M4 20V9l8-5 8 5v11M9 20v-5h6v5"/><path d="M8 11h2M14 11h2"/>',presentes:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',gastos:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',caixinha:'<path d="M5 11a7 6 0 0 1 14 0v4a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M10 5h4M15 13h.01"/>'};
+const NAV=[["inicio","Início"],["casa","Casa"],["presentes","Presentes"],["gastos","Gastos"],["caixinha","Caixinha"]];
+const S={itens:[],gastos:[],mudanca:[],caixinha:[],config:{meta:30000,prazo:"2027-12"},loaded:false,err:""};
+let db=null,sample=null;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>(+n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const brl0=n=>(+n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const money=v=>{if(typeof v==="number")return v;let s=String(v||"").replace(/[^\d,.-]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");return parseFloat(s)||0};
+const safeUrl=u=>/^https:\/\//i.test(u||"")?u:"";
+const today=()=>new Date().toISOString().slice(0,10),curYM=()=>today().slice(0,7);
+const addM=(ym,n)=>{let[y,m]=ym.split("-").map(Number);m+=n;y+=Math.floor((m-1)/12);m=((m-1)%12+12)%12+1;return y+"-"+String(m).padStart(2,"0")};
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const ymLabel=ym=>ym?MES[+ym.slice(5,7)-1]+"/"+ym.slice(2,4):"",dLabel=d=>d?d.slice(8,10)+"/"+d.slice(5,7):"";
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3200)};
+const H=()=>location.hash.slice(1)||"inicio";
+const guest=()=>H()==="convidados";
+const I={edit:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',del:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'};
+const tools=(c,id)=>`<span class="icons hide-guest"><button class="icon" data-act="edit" data-c="${c}" data-id="${esc(id)}" aria-label="Editar">${I.edit}</button><button class="icon" data-act="del" data-c="${c}" data-id="${esc(id)}" aria-label="Apagar">${I.del}</button></span>`;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+/* contas */
+const parcela=g=>money(g.total)/Math.max(1,+g.parcelas||1);
+const ini=g=>g.inicio||(g.data||today()).slice(0,7);
+const fim=g=>addM(ini(g),Math.max(1,+g.parcelas||1)-1);
+const devidoMes=(g,ym)=>ym>=ini(g)&&ym<=fim(g)?parcela(g):0;
+const restante=g=>{const cur=curYM();let t=0,ym=ini(g);for(let i=0;i<(+g.parcelas||1);i++){if(ym>=cur)t+=parcela(g);ym=addM(ym,1)}return t};
+const saldo=()=>S.caixinha.reduce((t,m)=>t+(m.tipo==="Retirada"?-1:1)*money(m.valor),0);
+const pronto=i=>i.status&&i.status!=="falta";
+/* repetidos */
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const STOP=new Set(["de","da","do","das","dos","com","para","pra","em","kit","jogo","pecas","peca","unidades","cor"]);
+const toks=s=>new Set(norm(s).split(" ").filter(w=>w.length>2&&!STOP.has(w)));
+const cleanUrl=u=>String(u||"").split(/[?#]/)[0].replace(/\/$/,"").toLowerCase();
+const parecido=(a,b)=>{const ua=cleanUrl(a.link);if(ua&&ua===cleanUrl(b.link)&&ua.split("/").length>4)return true;const A=toks(a.nome),B=toks(b.nome);if(!A.size||!B.size)return false;let n=0;for(const w of A)if(B.has(w))n++;return n/Math.min(A.size,B.size)>=.75&&n/Math.max(A.size,B.size)>=.5};
+const pairKey=(x,y)=>[x,y].sort().join("|");
+function repetidos(){const ign=new Set(S.config.ignorados||[]),L=S.itens,out=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(!ign.has(pairKey(L[i].id,L[j].id))&&parecido(L[i],L[j]))out.push([L[i],L[j]]);return out}
+const dupBanner=()=>{const n=repetidos().length;return n?`<div class="banner hide-guest"><span><b>${n===1?"1 item parece repetido":n+" itens parecem repetidos"}</b> na lista. Querem ver qual fica?</span><button class="btn sm" data-act="dups">Resolver</button></div>`:""};
+
+/* ----- telas ----- */
+function vInicio(){
+  const it=S.itens,ok=it.filter(pronto).length,meta=+S.config.meta||30000,sd=saldo(),cur=curYM();
+  const mes=S.gastos.reduce((t,g)=>t+devidoMes(g,cur),0),gift=it.filter(i=>i.status==="presente"&&!i.ganhamos).length;
+  const prazo=S.config.prazo||"2027-12",dias=Math.ceil((new Date(prazo+"-01T12:00")-new Date())/864e5);
+  let mm=0,yy=cur;while(yy<prazo&&mm<99){mm++;yy=addM(yy,1)}
+  const quando=cur>=prazo?"Chegou o mês da mudança! Cadê as caixas de papelão?":`A mudança é em ${MES[+prazo.slice(5)-1]}/${prazo.slice(0,4)}: faltam ${mm} ${mm===1?"mês":"meses"} (ou ${dias} dias, pra quem gosta de drama).`;
+  const rec=[...it].sort((a,b)=>(b.criado||0)-(a.criado||0)).slice(0,4);
+  return `<h1>Oi, Duda e Jor!</h1><p class="how">${quando} Aqui vai o resumo da casa nova. Toque num cartão pra fofocar os detalhes.</p>
+  ${dupBanner()}<div class="big3">
+   <button class="tile" data-go="casa"><span class="lab">A casa</span><b>${pct(ok,it.length)}% pronta</b><span class="bar"><i style="width:${pct(ok,it.length)}%"></i></span><span>${ok} de ${it.length} itens garantidos. O resto tá no carrinho mental.</span></button>
+   <button class="tile" data-go="caixinha"><span class="lab">O porquinho</span><b>${brl0(sd)}</b><span class="bar"><i style="width:${Math.min(100,pct(sd,meta))}%"></i></span><span>${pct(sd,meta)}% da meta de ${brl0(meta)}</span></button>
+   <button class="tile" data-go="gastos"><span class="lab">Parcelas de ${ymLabel(cur)}</span><b>${brl0(mes)}</b><span class="bar" style="visibility:hidden"><i></i></span><span>${mes?"o cartão manda lembranças":"cartão de férias, que milagre"} · ${gift?gift+" presente"+(gift>1?"s":"")+" esperando um padrinho":"nenhum presente pendente"}</span></button>
+  </div>
+  <div class="recent"><h3>Últimos itens da lista</h3>${rec.length?`<div class="items">${rec.map(itemCard).join("")}</div>`:`<div class="empty"><h3>A lista está mais vazia que apê sem móvel</h3>Toque em <b>+ Colar link</b> pra começar a encher.</div>`}</div>`;
+}
+function itemCard(i){
+  const u=safeUrl(i.link),nm=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(i.nome||"Sem nome")}</a>`:esc(i.nome||"Sem nome");
+  const meta=[i.loja,RN[i.comodo],i.obs].filter(Boolean).map(esc).join(" · ");
+  const seg=`<span class="seg" role="group" aria-label="Status">${Object.entries(ST).map(([k,n])=>`<button class="${k==="presente"?"pr":k==="comprado"?"co":""}" data-act="st" data-st="${k}" data-id="${esc(i.id)}" aria-pressed="${(i.status||"falta")===k}">${n}</button>`).join("")}</span>`;
+  const ph=safeUrl(i.imagem)?`<img class="ph" src="${esc(i.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+  return `<div class="it st-${esc(i.status)}"><div style="display:flex;justify-content:space-between;gap:8px"><div style="display:flex;gap:12px;align-items:flex-start">${ph}<div class="nm">${nm}</div></div>${tools("itens",i.id)}</div><div class="meta">${meta}${i.prioridade==="Essencial"?' <span class="tag">essencial</span>':""}${i.ganhamos?' <span class="tag">já ganhamos</span>':""}</div><div class="foot"><span class="price">${i.preco?brl(money(i.preco)):"sem preço"}</span>${seg}</div></div>`;
+}
+function casaTabs(ex){return `<h1>A casa</h1><div class="subtabs" style="margin-top:14px"><button class="chip" data-go="casa" aria-pressed="${!ex}">Cômodos</button><button class="chip" data-go="casa-extras" aria-pressed="${ex}">Extras e bobeirinhas</button></div>`}
+function vCasa(){
+  const room=H().startsWith("casa-")?H().slice(5):"";
+  if(room&&RN[room]){
+    const ri=S.itens.filter(i=>(i.comodo||"geral")===room).sort((a,b)=>(pronto(a)?1:0)-(pronto(b)?1:0));
+    const falta=ri.filter(i=>!pronto(i)).reduce((t,i)=>t+money(i.preco),0);
+    const ex=room==="extras";
+    return `${ex?casaTabs(true):`<button class="back" data-go="casa">← Todos os cômodos</button><div class="top"><h1>${RN[room]}</h1></div>`}<p class="how">${ex?"Decoração, velinhas, quadrinhos e aquelas bobeirinhas que ninguém precisa mas todo mundo quer. ":""}${ri.length?`${ri.filter(pronto).length} de ${ri.length} itens garantidos. Ainda falta comprar ${brl(falta)}.`:""} Troque o status direto no cartão.</p>${dupBanner()}
+    ${ri.length?`<div class="items">${ri.map(itemCard).join("")}</div>`:`<div class="empty"><h3>${ex?"Nenhuma bobeirinha ainda":"Ecoando de tão vazio"}</h3>Toque em <b>+ Colar link</b> pra adicionar o primeiro item${ex?" fofo":""} de ${RN[room]}.</div>`}`;
+  }
+  const falta=S.itens.filter(i=>!pronto(i)).reduce((t,i)=>t+money(i.preco),0);
+  return `${casaTabs(false)}<p class="how">Escolham um cômodo e vejam o que falta pra ele deixar de ser só eco. Pra adicionar, toquem em <b>+ Colar link</b>: nome, loja e cômodo se preenchem sozinhos (é quase mágica). Falta comprar ${brl0(falta)} no total.</p>${dupBanner()}
+  <div class="rooms">${ROOMS.filter(r=>r[0]!=="extras").map(([k,n])=>{const ri=S.itens.filter(i=>(i.comodo||"geral")===k),d=ri.filter(pronto).length;
+    return `<button class="room" data-go="casa-${k}"><strong>${n}</strong><small>${ri.length?d+" de "+ri.length+" itens garantidos":"nenhum item ainda"}</small><span class="bar"><i style="width:${pct(d,ri.length)}%"></i></span></button>`}).join("")}</div>`;
+}
+function vPresentes(sub){
+  const g=sub==="ganhamos",share=location.href.split("#")[0]+"#convidados";
+  let h=guest()?`<h1>Nossa lista de presentes</h1><p class="how">Obrigada por fazer parte da casa nova da Duda e da Jor! Toque no nome do presente pra abrir a loja. Prometemos usar com muito amor (e pouca frigideira queimada).</p>`:
+  `<h1>Presentes</h1><div class="subtabs" style="margin-top:14px"><button class="chip" data-go="presentes" aria-pressed="${!g}">Pra ganhar (sem vergonha)</button><button class="chip" data-go="ganhamos" aria-pressed="${g}">Já ganhamos</button></div>`;
+  if(!g){
+    const L=S.itens.filter(i=>i.status==="presente"&&!i.ganhamos);
+    if(!guest())h+=`<p class="how" style="margin-top:-8px">Tudo que estiver marcado como <b>Presente</b> na casa aparece aqui. Chegou o presente? Toquem em <b>Ganhamos!</b> e comemorem.</p><div class="banner"><span>Pra mandar pros convidados, usem este link. Ele abre sem senha e mostra só a lista de presentes, sem valores de gastos nem porquinho:</span><button class="btn sm" data-act="copy" data-v="${esc(share)}">Copiar link dos convidados</button></div>`;
+    if(!L.length)return h+`<div class="empty"><h3>${guest()?"Todos os presentes já foram dados":"Nenhum presente na lista"}</h3>${guest()?"Muito obrigada!":"Na Casa, marquem um item como Presente. Os padrinhos agradecem a dica."}</div>`;
+    return h+`<div class="list">${L.map(i=>{const u=safeUrl(i.link);const ph=safeUrl(i.imagem)?`<img class="ph" src="${esc(i.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";return `<div class="ln"><div style="display:flex;gap:12px;align-items:center">${ph}<div><div class="t">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(i.nome)}</a>`:esc(i.nome)}</div><div class="s">${esc([RN[i.comodo],i.loja,i.obs].filter(Boolean).join(" · "))}</div></div></div><div class="v"><b>${i.preco?brl(money(i.preco)):""}</b></div>${guest()?"":`<button class="btn sm" data-act="ganhei" data-id="${esc(i.id)}">Ganhamos!</button>`}</div>`}).join("")}</div>`;
+  }
+  const L=S.itens.filter(i=>i.status==="presente"&&i.ganhamos).sort((a,b)=>(b.dataGanho||"").localeCompare(a.dataGanho||""));
+  const f=L.filter(i=>!i.agradeci).length;
+  h+=`<p class="how" style="margin-top:-8px">${L.length?`${L.length} presente${L.length>1?"s":""} recebido${L.length>1?"s":""}. ${f?`Faltam ${f} obrigadas. A educação mandou lembrança.`:"Todo mundo foi agradecido. Que dupla educada!"}`:""}</p>`;
+  if(!L.length)return h+`<div class="empty"><h3>Nenhum presente ainda</h3>Paciência, gente generosa está a caminho.</div>`;
+  return h+`<div class="list">${L.map(i=>`<div class="ln"><div><div class="t">${esc(i.nome)}</div><div class="s">De ${esc(i.deQuem||"alguém especial")} · ${dLabel(i.dataGanho)}</div></div><button class="btn sm ${i.agradeci?"":"soft"}" data-act="thanks" data-id="${esc(i.id)}">${i.agradeci?"Agradecido ✓":"Marcar agradecido"}</button><button class="btn sm line" data-act="undo" data-id="${esc(i.id)}">Desfazer</button></div>`).join("")}</div>`;
+}
+function vGastos(sub){
+  const mud=sub==="mudanca";
+  let h=`<div class="top"><h1>Gastos</h1><button class="btn" data-act="new" data-c="${mud?"mudanca":"gastos"}">+ ${mud?"Adicionar custo":"Registrar compra"}</button></div><div class="subtabs" style="margin-top:14px"><button class="chip" data-go="gastos" aria-pressed="${!mud}">Compras da casa</button><button class="chip" data-go="mudanca" aria-pressed="${mud}">Mudança + apê</button></div>`;
+  if(mud){
+    const M=[...S.mudanca].sort((a,b)=>(a.data||"").localeCompare(b.data||"")),tot=M.reduce((t,m)=>t+money(m.valor),0),pg=M.filter(m=>m.situacao==="Pago").reduce((t,m)=>t+money(m.valor),0);
+    h+=`<p class="how" style="margin-top:-8px">Caução, frete, primeiro aluguel e as taxas misteriosas que toda imobiliária inventa. Anotem como <b>Previsto</b> e mudem pra <b>Pago</b> quando doer.</p>`;
+    if(!M.length)return h+`<div class="empty"><h3>Ainda sem apê, então ainda sem boleto</h3><p style="margin:0 0 14px">Aproveitem a paz. Quando chegar a hora, toquem numa ideia:</p><div class="subtabs" style="justify-content:center;margin:0">${MUDCAT.slice(0,8).map(c=>`<button class="chip" data-act="newcat" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>`;
+    return h+`<div class="stats"><div class="stat"><b>${brl0(tot)}</b><span>custo previsto</span></div><div class="stat"><b>${brl0(pg)}</b><span>já pago</span></div><div class="stat"><b>${brl0(tot-pg)}</b><span>falta pagar</span></div></div><div class="list">${M.map(m=>`<div class="ln"><div><div class="t">${esc(m.desc)}</div><div class="s">${esc([m.categoria,dLabel(m.data),m.quem,m.situacao||"Previsto"].filter(Boolean).join(" · "))}</div></div><div class="v"><b>${brl(money(m.valor))}</b></div>${tools("mudanca",m.id)}</div>`).join("")}</div>`;
+  }
+  const G=[...S.gastos].sort((a,b)=>(b.data||"").localeCompare(a.data||"")),cur=curYM();
+  const tot=G.reduce((t,g)=>t+money(g.total),0),mes=G.reduce((t,g)=>t+devidoMes(g,cur),0),rest=G.reduce((t,g)=>t+restante(g),0);
+  h+=`<p class="how" style="margin-top:-8px">Pra onde foi o dinheiro (spoiler: pra casa). Anotem o valor total e as parcelas que o dash faz a conta por vocês. Esses gastos não saem do porquinho.</p>`;
+  if(!G.length)return h+`<div class="empty"><h3>Nenhuma compra ainda</h3>O cartão está descansando. Aproveitem enquanto dura.</div>`;
+  const p={Duda:0,Jordana:0};for(const g of G){const v=money(g.total);if(g.quem==="Duda")p.Duda+=v;else if(g.quem==="Jordana")p.Jordana+=v;else{p.Duda+=v/2;p.Jordana+=v/2}}
+  const dif=(p.Duda-p.Jordana)/2;
+  const months=[];for(let i=0;i<8;i++){const ym=addM(cur,i);months.push([ymLabel(ym),G.reduce((t,g)=>t+devidoMes(g,ym),0)])}while(months.length>1&&!months[months.length-1][1])months.pop();const mx=Math.max(1,...months.map(m=>m[1]));
+  return h+`<div class="stats"><div class="stat"><b>${brl0(tot)}</b><span>gasto no total</span></div><div class="stat"><b>${brl0(mes)}</b><span>de parcelas em ${ymLabel(cur)}</span></div><div class="stat"><b>${brl0(rest)}</b><span>ainda a pagar</span></div></div>
+  <div class="note">${Math.abs(dif)<1?"Tudo certinho: as duas pagaram igualzinho. Casal equilibrado é outra coisa.":`Duda pagou ${brl0(p.Duda)} e Jordana ${brl0(p.Jordana)}. Pra ficar meio a meio, ${dif>0?"Jordana":"Duda"} faz um Pix de ${brl(Math.abs(dif))} pra ${dif>0?"Duda":"Jordana"}. Amor é amor, mas conta é conta.`}</div>
+  <h3 style="margin-bottom:12px">Parcelas nos próximos meses</h3><div class="hbars">${months.map(m=>`<div class="hb"><span>${m[0]}</span><span class="tr"><i style="width:${m[1]/mx*100}%"></i></span><span>${brl0(m[1])}</span></div>`).join("")}</div>
+  <h3 style="margin-bottom:12px">Compras</h3><div class="list">${G.map(g=>{const n=Math.max(1,+g.parcelas||1);return `<div class="ln"><div><div class="t">${esc(g.item)}</div><div class="s">${esc([dLabel(g.data),g.loja,RN[g.comodo],g.pagamento,"pagou: "+(g.quem||"")].filter(Boolean).join(" · "))}</div></div><div class="v"><b>${brl(money(g.total))}</b><small>${n>1?`${n}x de ${brl(parcela(g))} até ${ymLabel(fim(g))}`:"à vista"}</small></div>${tools("gastos",g.id)}</div>`}).join("")}</div>`;
+}
+function vCaixinha(){
+  const meta=+S.config.meta||30000,sd=saldo(),pc=Math.max(0,Math.min(100,sd/meta*100)),prazo=S.config.prazo||"2027-12";
+  let ml=0,ym=curYM();while(ym<=prazo&&ml<60){ml++;ym=addM(ym,1)}
+  const by=w=>S.caixinha.filter(m=>m.quem===w).reduce((t,m)=>t+(m.tipo==="Retirada"?-1:1)*money(m.valor),0);
+  const C=[...S.caixinha].sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+  return `<div class="top"><h1>O porquinho</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn soft" data-act="meta">Mudar meta</button><button class="btn" data-act="new" data-c="caixinha">+ Depósito ou retirada</button></div></div>
+  <p class="how">O dinheirinho guardado pra mudança. As comprinhas no cartão até lá são pagas por fora: o porquinho é sagrado e ninguém mexe.</p>
+  <div class="jar"><span style="font-weight:800;color:var(--pinkInk)">Saldo</span><div class="bigv">${brl0(sd)}</div><div class="bar"><i style="width:${pc}%"></i></div><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--mossD)"><span>${Math.round(pc)}% da meta</span><span>Meta: ${brl0(meta)} até ${MES[+prazo.slice(5)-1]}/${prazo.slice(0,4)}</span></div></div>
+  <div class="stats"><div class="stat"><b>${sd>=meta?"Meta batida!":brl0(meta-sd)}</b><span>${sd>=meta?"podem gritar":"faltam ("+brl0((meta-sd)/Math.max(1,ml))+" por mês, bora)"}</span></div><div class="stat"><b>${brl0(by("Duda"))}</b><span>colocado pela Duda</span></div><div class="stat"><b>${brl0(by("Jordana"))}</b><span>colocado pela Jordana</span></div></div>
+  <p class="how" style="margin:-8px 0 18px">Depósitos de "Nós duas" não contam pra ninguém sozinha. Justiça.</p>
+  ${medalsHtml()}
+  <h3 style="margin-bottom:12px">Movimentos</h3>${C.length?`<div class="list">${C.map(m=>`<div class="ln"><div><div class="t">${esc(m.motivo||m.tipo)}</div><div class="s">${esc([dLabel(m.data),m.tipo,m.quem].filter(Boolean).join(" · "))}</div></div><div class="v"><b style="color:${m.tipo==="Retirada"?"var(--pinkInk)":"var(--mossD)"}">${m.tipo==="Retirada"?"−":"+"} ${brl(money(m.valor))}</b></div>${tools("caixinha",m.id)}</div>`).join("")}</div>`:`<div class="empty"><h3>Porquinho com fome</h3>Registrem o primeiro depósito e ganhem a primeira medalha.</div>`}`;
+}
+function medals(){
+  const meta=+S.config.meta||30000,sd=saldo(),D=S.caixinha.filter(m=>m.tipo!=="Retirada"),R0=S.caixinha.filter(m=>m.tipo==="Retirada");
+  const ms=[...new Set(D.map(m=>(m.data||"").slice(0,7)))].filter(Boolean).sort();let st=0,best=0,prev="";for(const m of ms){st=prev&&addM(prev,1)===m?st+1:1;best=Math.max(best,st);prev=m}
+  const duo=ms.some(m=>{const q=D.filter(x=>(x.data||"").startsWith(m)).map(x=>x.quem);return q.includes("Nós duas")||(q.includes("Duda")&&q.includes("Jordana"))});
+  const lim=new Date(Date.now()-60*864e5).toISOString().slice(0,10),semSaque=D.length>0&&!R0.some(m=>(m.data||"")>=lim);
+  const f=v=>sd>=v?"":"faltam "+brl0(v-sd);
+  return [["Primeiro tijolinho","Fizeram o primeiro depósito",D.length>0,"falta o 1º depósito"],["Milionárias (quase)","Juntaram R$ 1.000",sd>=1000,f(1000)],["Já dá pra sonhar","25% da meta",sd>=meta*.25,f(meta*.25)],["Metade do caminho","50% da meta",sd>=meta*.5,f(meta*.5)],["Cheirinho de casa nova","75% da meta",sd>=meta*.75,f(meta*.75)],["Chaves na mão","Bateram a meta!",sd>=meta,f(meta)],["Constância é tudo","Depositaram 3 meses seguidos",best>=3,`${best} de 3 meses seguidos`],["Dupla dinâmica","As duas depositaram no mesmo mês",duo,"as duas no mesmo mês"],["Porquinho intocado","Nenhuma retirada em 60 dias",semSaque,"sem retiradas por 60 dias"]];
+}
+function medalsHtml(){
+  const M=medals(),n=M.filter(m=>m[2]).length,cols=["#d81a67","#dd4e28","#770523","#b8c46a"];
+  const cur=curYM(),by=w=>S.caixinha.filter(m=>m.quem===w&&m.tipo!=="Retirada"&&(m.data||"").startsWith(cur)).reduce((t,m)=>t+money(m.valor),0),d=by("Duda"),j=by("Jordana");
+  const rainha=d===j?(d?`Empate técnico em ${ymLabel(cur)}: as duas guardaram ${brl0(d)}. Coroa dividida!`:`Ninguém depositou sozinha em ${ymLabel(cur)} ainda. A coroa de Rainha do Porquinho está dando sopa.`):`Rainha do Porquinho de ${ymLabel(cur)}: <b>${d>j?"Duda":"Jordana"}</b>, com ${brl0(Math.max(d,j))}. Curvem-se.`;
+  return `<h3 style="margin-bottom:6px">Medalhas do porquinho</h3><p class="how" style="margin:0 0 14px">${n} de ${M.length} conquistadas. ${n===M.length?"Zeraram o jogo!":n>=5?"Tão mandando muito bem.":"Bora caçar as próximas."}</p>
+  <div class="crown">${rainha}</div>
+  <div class="medals">${M.map((m,i)=>{const c=m[2]?cols[i%4]:"#c9bfc2";return `<div class="medal ${m[2]?"on":"off"}"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M18 0h12l8 22H26z" fill="${m[2]?"#fad2e1":"#e4dcdd"}"/><path d="M46 0H34l-8 22h12z" fill="${m[2]?"#d0d996":"#d9d2d3"}"/><circle cx="32" cy="45" r="24" fill="${c}"/><circle cx="32" cy="45" r="18" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>${m[2]?'<path d="M32 33l3.5 7.2 7.9 1.1-5.7 5.6 1.4 7.9L32 51.1l-7.1 3.7 1.4-7.9-5.7-5.6 7.9-1.1z" fill="#fff"/>':'<text x="32" y="52" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">?</text>'}</svg><b>${m[0]}</b><small>${m[2]?m[1]:esc(m[3])}</small></div>`}).join("")}</div>`;
+}
+function render(){
+  const h=H(),sec=guest()?"presentes":h.startsWith("casa")?"casa":h==="ganhamos"?"presentes":h==="mudanca"?"gastos":NAV.some(n=>n[0]===h)?h:"inicio";
+  document.body.classList.toggle("guest",guest());
+  const gift=S.itens.filter(i=>i.status==="presente"&&!i.ganhamos).length;
+  $("#side").innerHTML=`<div class="brand">Casa da Duda e da Jor<small>obra em andamento, favor não reparar</small></div>`+NAV.map(([k,n])=>`<button class="nav" data-go="${k}" ${sec===k?'aria-current="page"':""}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${n}${k==="presentes"&&gift?`<em>${gift}</em>`:""}</button>`).join("");
+  const ex=["itens","gastos","mudanca","caixinha"].reduce((n,c)=>n+S[c].filter(d=>d.exemplo).length,0);
+  $("#status").innerHTML=(!S.loaded?`<div class="banner">Buscando as coisas da casa… (juramos que é rapidinho)</div>`:"")+(ex&&!guest()?`<div class="banner"><span>Isto aqui são <b>dados de mentirinha</b> pra vocês verem como fica. Quando quiserem começar de verdade:</span><button class="btn sm pist" data-act="clear">Apagar exemplos</button></div>`:"")+(S.err?`<div class="note">${esc(S.err)}</div>`:"");
+  if(S.login&&!guest()){document.body.classList.add("guest");$("#status").innerHTML="";$("#view").innerHTML=`<div style="max-width:440px;margin:6vh auto 0"><h1>Quem bate à porta?</h1><p class="how">Esse cantinho é só da Duda e da Jor. Digitem a senha da casa pra entrar (o celular lembra depois).</p>${S.msg?`<div class="note">${esc(S.msg)}</div>`:""}<form id="loginf" style="display:grid;gap:12px"><input name="s" type="password" placeholder="Senha da casa" autocomplete="current-password" required aria-label="Senha da casa"><button class="btn">Entrar</button></form><p class="how" style="margin-top:18px">Convidado procurando a lista de presentes? <a href="#convidados">Clique aqui</a>.</p></div>`;$("#fab").style.display="none";return}
+  $("#fab").style.display="";
+  $("#view").innerHTML=sec==="casa"?vCasa():sec==="presentes"?vPresentes(h==="ganhamos"?"ganhamos":""):sec==="gastos"?vGastos(h==="mudanca"?"mudanca":""):sec==="caixinha"?vCaixinha():vInicio();
+}
+
+/* ----- formulários ----- */
+const SCHEMA={
+  itens:[["nome","Nome do item","text","full"],["link","Link","url","full"],["loja","Loja","text"],["preco","Preço (R$)","money"],["comodo","Cômodo","sel",ROOMS],["status","Status","sel",Object.entries(ST)],["prioridade","Prioridade","sel",["Essencial","Pode esperar"]],["obs","Observação (cor, tamanho…)","text"],["imagem","Foto (link da imagem, opcional)","url","full"]],
+  gastos:[["item","O que compraram","text","full"],["data","Data da compra","date"],["comodo","Cômodo","sel",ROOMS],["loja","Loja","text"],["total","Valor total (R$)","money"],["pagamento","Forma de pagamento","sel",PAY],["parcelas","Nº de parcelas","num"],["inicio","1ª parcela em","month"],["quem","Quem pagou","sel",WHO]],
+  mudanca:[["desc","Descrição","text","full"],["categoria","Categoria","sel",MUDCAT],["valor","Valor (R$)","money"],["data","Data","date"],["quem","Quem pagou","sel",WHO],["situacao","Situação","sel",["Previsto","Pago"]]],
+  caixinha:[["tipo","Tipo","sel",["Depósito","Retirada"]],["valor","Valor (R$)","money"],["data","Data","date"],["quem","Quem","sel",WHO],["motivo","Motivo","text","full"]]};
+const TIT={itens:"Item da casa",gastos:"Compra",mudanca:"Custo da mudança",caixinha:"Movimento da caixinha"};
+let F=null;
+const btns=l=>`<div class="act"><button type="button" class="btn line" data-act="close">Cancelar</button><button class="btn">${l}</button></div>`;
+const show=()=>{$("#modal").classList.add("on");setTimeout(()=>$("#mf input,#mf select")?.focus(),50)};
+function openForm(c,d={},id=null){
+  F={c,id,base:d};$("#mt").textContent=(id?"Editar: ":"Novo: ")+TIT[c];
+  $("#mf").innerHTML=SCHEMA[c].map(([k,l,t,o])=>{const v=d[k]??"";let inp;
+    if(t==="sel")inp=`<select name="${k}">${o.map(x=>{const[val,lab]=Array.isArray(x)?x:[x,x];return `<option value="${esc(val)}" ${String(v)===val?"selected":""}>${esc(lab)}</option>`}).join("")}</select>`;
+    else inp=`<input name="${k}" type="${t==="money"?"text":t==="num"?"number":t}" ${t==="money"?'inputmode="decimal"':""} ${t==="num"?'min="1" max="48"':""} value="${esc(t==="money"&&v!==""?String(v).replace(".",","):v)}" ${["nome","item","desc"].includes(k)?"required":""}>`;
+    return `<label class="${o==="full"?"full":""}">${l}${inp}</label>`}).join("")+(c==="itens"&&!id?`${d.imagem&&safeUrl(d.imagem)?`<img class="full ph" src="${esc(d.imagem)}" alt="" referrerpolicy="no-referrer" style="width:96px;height:96px">`:""}<p class="full how" style="margin:0">Confiram o nome e o preço: algumas lojas não deixam ler tudo pelo link.</p>`:"")+btns("Salvar");
+  show();
+}
+const close=()=>{$("#modal").classList.remove("on");F=null};
+async function save(c,data,id){
+  if(!db){toast("Entrem com a senha da casa pra salvar.");return false}
+  try{if(id)await db.collection(c).doc(id).update(data);else await db.collection(c).add({...data,criado:Date.now()});return true}
+  catch(e){toast(e&&e.code==="auth"?"Precisa da senha da casa pra salvar.":"Não deu pra salvar agora. Confiram a internet e tentem de novo.");return false}
+}
+function askGasto(i){toast("Comprado! Bora anotar antes que a fatura lembre por vocês?");openForm("gastos",{item:i.nome,comodo:i.comodo,loja:i.loja,total:i.preco||"",data:today(),pagamento:"Crédito",parcelas:1,inicio:curYM(),quem:"Nós duas"})}
+$("#mf").addEventListener("submit",async e=>{e.preventDefault();if(!F)return;const fd=new FormData(e.target),btn=e.submitter;if(btn)btn.disabled=true;let ok=false;
+  if(F.c==="_link"){close();return fromLink(String(fd.get("u")||"").trim())}
+  if(F.c==="_gift"){ok=await save("itens",{ganhamos:true,deQuem:String(fd.get("deQuem")).trim(),dataGanho:fd.get("dataGanho")||today(),agradeci:false},F.id);if(ok){close();toast("Oba! Mais um presente na conta.")}}
+  else if(F.c==="_meta"){if(db){try{await db.doc("config/geral").set({...S.config,meta:money(fd.get("meta"))||30000,prazo:fd.get("prazo")||"2027-12"});ok=true;close();toast("Meta atualizada!")}catch(_){toast("Não deu pra salvar a meta.")}}else toast("Entrem com a senha da casa pra salvar.")}
+  else{const o={};for(const[k,,t]of SCHEMA[F.c]){let v=fd.get(k)??"";if(t==="money")v=money(v);if(t==="num")v=Math.max(1,parseInt(v)||1);o[k]=typeof v==="string"?v.trim():v}
+    if(F.c==="gastos"&&!o.inicio)o.inicio=(o.data||today()).slice(0,7);
+    if(F.c==="itens"&&!F.id){const d=S.itens.find(x=>parecido(x,o));if(d){if(btn)btn.disabled=false;return openDup(d,o,true)}}
+    if(F.c==="gastos"&&!F.id){const d=S.gastos.find(x=>norm(x.item)===norm(o.item)&&Math.abs(money(x.total)-o.total)<.01);if(d){F={c:"_gdup",o};$("#mt").textContent="Hmm, essa compra não é repetida?";$("#mf").innerHTML=`<p class="full how" style="margin:0">Já existe <b>${esc(d.item)}</b> de ${brl(money(d.total))} em ${dLabel(d.data)}, pago por ${esc(d.quem)}. Registrar de novo vai fazer parecer que vocês gastaram em dobro (e o susto é desnecessário).</p><div class="act"><button type="button" class="btn line" data-act="close">Não, já estava lá</button><button type="button" class="btn" data-act="gforce">Registrar mesmo assim</button></div>`;return show()}}
+    const{c,id,base}=F;ok=await save(c,o,id);if(ok){close();toast(["Salvo! A casa agradece.","Anotado!","Feito! Mais um passo pra casa nova."][Math.floor(Math.random()*3)]);if(c==="itens"&&o.status==="comprado"&&base.status!=="comprado")askGasto({...base,...o})}}
+  if(!ok&&btn)btn.disabled=false;
+});
+
+function dupCard(x,lab){return `<div class="it"><span class="tag" style="align-self:flex-start">${lab}</span><div class="nm">${esc(x.nome)}</div><div class="meta">${esc([x.loja,RN[x.comodo],ST[x.status]].filter(Boolean).join(" · "))}</div><div class="price">${x.preco?brl(money(x.preco)):"sem preço"}</div></div>`}
+function openDup(a,b,novo){F={c:"_dup",a,b,novo};$("#mt").textContent=novo?"Opa, déjà vu!":"Será que é gêmeo?";
+  $("#mf").innerHTML=`<p class="full how" style="margin:0">${novo?"Parece que esse item já tá na lista. Qual fica?":"Esses dois parecem ser a mesma coisa. Só tem espaço pra um?"}</p><div class="full dups">${dupCard(a,novo?"Já estava na lista":"Item 1")}${dupCard(b,novo?"O novo":"Item 2")}</div><div class="act"><button type="button" class="btn soft" data-act="dk" data-k="a">Fica o ${novo?"que já tinha":"item 1"}</button><button type="button" class="btn soft" data-act="dk" data-k="b">Fica o ${novo?"novo":"item 2"}</button><button type="button" class="btn line" data-act="dk" data-k="both">São diferentes, manter os dois</button></div>`;show()}
+async function addTo(c,o){if(!db){toast("Entrem com a senha da casa pra salvar.");return null}try{return await db.collection(c).add({...o,criado:Date.now()})}catch(e){toast("Não deu pra salvar agora. Tente de novo.");return null}}
+async function ignorar(x,y){try{await db.doc("config/geral").set({...S.config,ignorados:[...(S.config.ignorados||[]),pairKey(x,y)]})}catch(_){toast("Não deu pra salvar.")}}
+
+/* ----- link -> item ----- */
+const STORES={amazon:"Amazon",magazineluiza:"Magazine Luiza",magalu:"Magazine Luiza",mercadolivre:"Mercado Livre",shopee:"Shopee",casasbahia:"Casas Bahia",americanas:"Americanas",mobly:"Mobly",tokstok:"Tok&Stok",leroymerlin:"Leroy Merlin",camicado:"Camicado",westwing:"Westwing",madeiramadeira:"MadeiraMadeira",pontofrio:"Ponto",kabum:"KaBuM!",shein:"Shein",aliexpress:"AliExpress",etna:"Etna",havan:"Havan",carrefour:"Carrefour",zarahome:"Zara Home",ikea:"IKEA"};
+const ROOMHINT=[["extras",/quadro|vela|enfeite|decora|porta.?retrato|difusor|im[aã] de geladeira|vaso decorativo|escultura|neon|p[oô]ster|adesivo|guirlanda|pel[uú]cia|bibel[oô]|letreiro|cristal/],["cozinha",/panela|frigideira|talher|prato|copo|air ?fryer|liquidificador|cafeteira|micro-?ondas|geladeira|fog[aã]o|pote|batedeira|chaleira|faca|ta[çc]a|sanduicheira|cooktop/],["servico",/varal|m[aá]quina de lavar|lavadora|ferro de passar|t[aá]bua de passar|balde|vassoura|rodo|aspirador|cesto de roupa|secadora/],["banho1",/toalha|tapete de banheiro|box|chuveiro|porta.?escova|saboneteira/],["quarto",/cama|colch[aã]o|len[çc]ol|travesseiro|edredom|cabeceira|guarda.?roupa|c[oô]moda|criado/],["escritorio",/escrivaninha|cadeira de escrit|monitor|lumin[aá]ria de mesa|mesa de escrit|estante de livro/],["varanda",/rede de descanso|rede|vaso|planta|cachep[oô]|ombrelone/],["sala",/sof[aá]|rack|tv|televis|tapete|almofada|cortina|mesa de centro|poltrona|painel|mesa de jantar/]];
+function localParse(txt){
+  const m=txt.match(/https?:\/\/\S+/i),url=m?m[0].replace(/[)\].,]+$/,""):"";let loja="",nome="";
+  if(url){try{const u=new URL(url),host=u.hostname.replace(/^www\./,""),key=Object.keys(STORES).find(k=>host.includes(k));loja=key?STORES[key]:host.split(".")[0].replace(/^\w/,c=>c.toUpperCase());
+    const segs=u.pathname.split("/").filter(s=>/[a-z].*-.*[a-z]/i.test(s)&&!/^(p|dp|item|produto|MLB)$/i.test(s)).sort((a,b)=>b.length-a.length);
+    if(segs[0])nome=decodeURIComponent(segs[0]).replace(/\.html?$/,"").replace(/-(MLB)?\d{5,}.*$/i,"").replace(/[-_]+/g," ").trim()}catch(e){}}
+  const rest=txt.replace(url,"").replace(/R\$\s*[\d.,]+/g,"").replace(/\s+/g," ").trim();if(rest.length>8)nome=rest;
+  nome=nome.replace(/^\w/,c=>c.toUpperCase()).slice(0,90);
+  const pm=txt.match(/R\$\s*([\d.]+,\d{2}|[\d.]+)/),preco=pm?money(pm[1]):"",low=(nome+" "+url).toLowerCase();
+  return{nome,link:url,loja,preco,comodo:(ROOMHINT.find(r=>r[1].test(low))||["geral"])[0]};
+}
+async function fromLink(txt){
+  if(!txt)return toast("Cole um link primeiro.");
+  toast("Indo na loja buscar nome, preço e foto…");let r=localParse(txt);
+  if(r.link&&db){try{const q=await fetch("/api/link",{method:"POST",headers:{"content-type":"application/json","x-senha":senha},body:JSON.stringify({url:r.link})});if(q.ok){const j=await q.json();if(j.nome&&j.nome.length>3)r.nome=j.nome;if(j.preco>0)r.preco=j.preco;if(j.imagem)r.imagem=j.imagem;if(j.loja&&!r.loja)r.loja=j.loja;const low=(r.nome+" "+r.link).toLowerCase();if(r.comodo==="geral")r.comodo=(ROOMHINT.find(x=>x[1].test(low))||["geral"])[0]}}catch(_){}}
+  const room=H().startsWith("casa-")?H().slice(5):"";if(room&&RN[room]&&r.comodo==="geral")r.comodo=room;
+  openForm("itens",{...r,status:"falta",prioridade:"Essencial"});
+}
+
+/* ----- cliques ----- */
+document.addEventListener("click",async e=>{
+  const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;scrollTo(0,0);return}
+  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,c=b.dataset.c,it=id&&S.itens.find(i=>i.id===id);
+  if(a==="close")return close();
+  if(a==="dups"){const r=repetidos();if(r.length)openDup(r[0][0],r[0][1],false);return}
+  if(a==="gforce"&&F&&F.c==="_gdup"){const o=F.o;close();if(await addTo("gastos",o))toast("Salvo!");return}
+  if(a==="dk"&&F&&F.c==="_dup"){const{a:A,b:B,novo}=F,k=b.dataset.k;close();
+    if(novo){if(k==="a")return toast("Beleza, ficou o veterano.");
+      if(k==="b")await db?.collection("itens").doc(A.id).delete().catch(()=>{});
+      const ref=await addTo("itens",B);if(!ref)return;if(k==="both")await ignorar(A.id,ref.id);
+      toast(k==="b"?"Trocado pelo novo!":"Os dois ficaram. Vai que precisa de dois, né?");if(B.status==="comprado")askGasto(B);return}
+    if(k==="both"){await ignorar(A.id,B.id);return toast("Ok, não são gêmeos. Ficam os dois.")}
+    await db?.collection("itens").doc((k==="a"?B:A).id).delete().catch(()=>toast("Não deu pra apagar."));return toast("Pronto, sobrou só um. Vitória do minimalismo.")}
+  if(a==="paste"){F={c:"_link"};$("#mt").textContent="Adicionar pelo link";$("#mf").innerHTML=`<label class="full">Cole o link do produto (ou o texto que o app da loja compartilha)<input name="u" required autocomplete="off" placeholder="https://..."></label><p class="full how" style="margin:0">Não tem link? <button type="button" class="back" data-act="new" data-c="itens">Adicionar à mão</button></p>`+btns("Continuar");return show()}
+  if(a==="new"){const room=H().startsWith("casa-")?H().slice(5):"geral";close();return openForm(c,c==="gastos"?{data:today(),inicio:curYM(),parcelas:1,quem:"Nós duas"}:c==="caixinha"?{data:today(),quem:"Nós duas"}:c==="mudanca"?{data:today(),quem:"Nós duas",situacao:"Previsto"}:{comodo:RN[room]?room:"geral",status:"falta"})}
+  if(a==="newcat")return openForm("mudanca",{desc:b.dataset.cat,categoria:b.dataset.cat,data:today(),quem:"Nós duas",situacao:"Previsto"});
+  if(a==="edit"){const d=S[c].find(x=>x.id===id);if(d)openForm(c,d,id);return}
+  if(a==="del"){if(b.dataset.sure){await db?.collection(c).doc(id).delete().catch(()=>toast("Não deu pra apagar."));toast("Tchau, item!")}else{b.dataset.sure=1;b.style.color="var(--pinkInk)";toast("Toque de novo na lixeira pra confirmar. Sem arrependimentos?");setTimeout(()=>{delete b.dataset.sure;b.style.color=""},3000)}return}
+  if(a==="st"&&it){const nx=b.dataset.st;if(nx===it.status)return;if(await save("itens",{status:nx,ganhamos:false},id)&&nx==="comprado")askGasto({...it,status:nx});return}
+  if(a==="ganhei"&&it){F={c:"_gift",id};$("#mt").textContent="Ganhamos: "+(it.nome||"");$("#mf").innerHTML=`<label class="full">Quem deu?<input name="deQuem" placeholder="Ex.: Tia Rosa" required></label><label>Quando<input type="date" name="dataGanho" value="${today()}"></label>`+btns("Mover pra Já ganhamos");return show()}
+  if(a==="thanks"&&it)return save("itens",{agradeci:!it.agradeci},id);
+  if(a==="undo"&&it)return save("itens",{ganhamos:false},id);
+  if(a==="copy"){try{await navigator.clipboard.writeText(b.dataset.v);toast("Link copiado! É só mandar pros convidados.")}catch(_){toast(b.dataset.v)}return}
+  if(a==="meta"){F={c:"_meta"};$("#mt").textContent="Meta da caixinha";$("#mf").innerHTML=`<label>Meta (R$)<input name="meta" inputmode="decimal" value="${esc(String(S.config.meta).replace(".",","))}"></label><label>Até o mês<input type="month" name="prazo" value="${esc(S.config.prazo)}"></label>`+btns("Salvar");return show()}
+  if(a==="clear"){if(!db)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Toque de novo para confirmar";return}
+    b.disabled=true;for(const col of["itens","gastos","mudanca","caixinha"])for(const d of S[col].filter(x=>x.exemplo))await db.collection(col).doc(d.id).delete().catch(()=>{});toast("Exemplos apagados. Agora é tudo de verdade!")}
+});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+addEventListener("hashchange",render);
+
+/* ----- dados ----- */
+let senha="";try{senha=localStorage.getItem("casa-senha")||""}catch(_){}
+const API={
+  async get(){const r=await fetch("/api/data",{headers:{"x-senha":senha},cache:"no-store"});if(r.status===401)throw{code:"auth"};if(!r.ok)throw{code:"net"};return r.json()},
+  async op(b){const r=await fetch("/api/data",{method:"POST",headers:{"content-type":"application/json","x-senha":senha},body:JSON.stringify(b)});if(r.status===401){pedirSenha("A senha mudou? Digitem de novo.");throw{code:"auth"}}if(!r.ok)throw{code:"net"};const j=await r.json();load();return j}
+};
+const shim={collection:c=>({add:async o=>API.op({op:"add",c,data:o}),doc:id=>({update:async o=>API.op({op:"update",c,id,data:o}),delete:async()=>API.op({op:"delete",c,id})})}),doc:()=>({set:async o=>API.op({op:"config",data:o})})};
+async function load(){
+  try{const d=await API.get();for(const c of["itens","gastos","mudanca","caixinha"])S[c]=d[c]||[];S.config={meta:30000,prazo:"2027-12",...(d.config||{})};S.loaded=true;S.err="";db=shim;S.login=false;render()}
+  catch(e){S.loaded=true;if(e&&e.code==="auth")return pedirSenha(senha?"Senha errada. Tenta de novo (sem pressão).":"");S.err="Não deu pra carregar os dados agora. Confiram a internet.";render()}
+}
+function pedirSenha(msg){db=null;S.login=true;S.msg=msg||"";render()}
+async function loadGuest(){try{const r=await fetch("/api/presentes");const d=await r.json();S.itens=d.itens||[];S.loaded=true;S.err=""}catch(_){S.loaded=true;S.err="Não deu pra carregar a lista agora. Tente de novo daqui a pouco."}render()}
+document.addEventListener("submit",e=>{if(e.target.id!=="loginf")return;e.preventDefault();senha=String(new FormData(e.target).get("s")||"").trim();try{localStorage.setItem("casa-senha",senha)}catch(_){}S.loaded=false;render();load()});
+render();
+if(guest())loadGuest();else if(!senha)pedirSenha("");else load();
+setInterval(()=>{if(document.visibilityState==="visible"&&!$("#modal").classList.contains("on")){if(guest())loadGuest();else if(db)load()}},20000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&db&&!guest())load()});
+}
+</script>
+</body>
+</html>

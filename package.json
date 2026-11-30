@@ -1,0 +1,6 @@
+{
+  "name": "casa-duda-e-jor",
+  "private": true,
+  "description": "Dash da casa nova da Duda e da Jor",
+  "engines": { "node": ">=18" }
+}
