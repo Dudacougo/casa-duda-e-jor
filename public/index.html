@@ -386,7 +386,7 @@ function pedirSenha(msg){db=null;S.login=true;S.msg=msg||"";render()}
 async function loadGuest(){try{const r=await fetch("/api/presentes");const d=await r.json();S.itens=d.itens||[];S.loaded=true;S.err=""}catch(_){S.loaded=true;S.err="Não deu pra carregar a lista agora. Tente de novo daqui a pouco."}render()}
 document.addEventListener("submit",e=>{if(e.target.id!=="loginf")return;e.preventDefault();senha=String(new FormData(e.target).get("s")||"").trim();try{localStorage.setItem("casa-senha",senha)}catch(_){}S.loaded=false;render();load()});
 render();
-if(guest())loadGuest();else if(!senha)pedirSenha("");else load();
+if(guest())loadGuest();else load();
 setInterval(()=>{if(document.visibilityState==="visible"&&!$("#modal").classList.contains("on")){if(guest())loadGuest();else if(db)load()}},20000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&db&&!guest())load()});
 }

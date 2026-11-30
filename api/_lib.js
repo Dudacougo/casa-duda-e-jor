@@ -19,13 +19,9 @@ async function redis(cmds) {
   });
 }
 
-function autorizado(req) {
-  const senha = String(process.env.SENHA_CASA || "");
-  const dada = String(req.headers["x-senha"] || "");
-  if (!senha) return false;
-  const a = crypto.createHash("sha256").update(senha).digest();
-  const b = crypto.createHash("sha256").update(dada).digest();
-  return crypto.timingSafeEqual(a, b);
+// Sem senha: o dash é só da Duda e da Jor e o link não é compartilhado.
+function autorizado() {
+  return true;
 }
 
 const parse = (h) => Object.entries(h || {}).map(([id, v]) => {
