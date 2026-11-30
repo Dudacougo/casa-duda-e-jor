@@ -374,13 +374,13 @@ addEventListener("hashchange",render);
 /* ----- dados ----- */
 let senha="";try{senha=localStorage.getItem("casa-senha")||""}catch(_){}
 const API={
-  async get(){const r=await fetch("/api/data",{headers:{"x-senha":senha},cache:"no-store"});if(r.status===401)throw{code:"auth"};if(!r.ok)throw{code:"net"};return r.json()},
+  async get(){const r=await fetch("/api/data",{headers:{"x-senha":senha},cache:"no-store"});if(r.status===401)throw{code:"auth"};if(!r.ok){let m="";try{m=(await r.json()).erro||""}catch(_){}throw{code:"net",msg:m}}return r.json()},
   async op(b){const r=await fetch("/api/data",{method:"POST",headers:{"content-type":"application/json","x-senha":senha},body:JSON.stringify(b)});if(r.status===401){pedirSenha("A senha mudou? Digitem de novo.");throw{code:"auth"}}if(!r.ok)throw{code:"net"};const j=await r.json();load();return j}
 };
 const shim={collection:c=>({add:async o=>API.op({op:"add",c,data:o}),doc:id=>({update:async o=>API.op({op:"update",c,id,data:o}),delete:async()=>API.op({op:"delete",c,id})})}),doc:()=>({set:async o=>API.op({op:"config",data:o})})};
 async function load(){
   try{const d=await API.get();for(const c of["itens","gastos","mudanca","caixinha"])S[c]=d[c]||[];S.config={meta:30000,prazo:"2027-12",...(d.config||{})};S.loaded=true;S.err="";db=shim;S.login=false;render()}
-  catch(e){S.loaded=true;if(e&&e.code==="auth")return pedirSenha(senha?"Senha errada. Tenta de novo (sem pressão).":"");S.err="Não deu pra carregar os dados agora. Confiram a internet.";render()}
+  catch(e){S.loaded=true;if(e&&e.code==="auth")return pedirSenha(senha?"Senha errada. Tenta de novo (sem pressão).":"");const m=/banco/i.test(e&&e.msg||"")?"Senha certinha! Mas o banco de dados ainda não está ligado na Vercel (aba Storage → Upstash Redis, e depois Redeploy).":"Não deu pra carregar os dados agora. Confiram a internet.";if(S.login){S.msg=m;return render()}S.err=m;render()}
 }
 function pedirSenha(msg){db=null;S.login=true;S.msg=msg||"";render()}
 async function loadGuest(){try{const r=await fetch("/api/presentes");const d=await r.json();S.itens=d.itens||[];S.loaded=true;S.err=""}catch(_){S.loaded=true;S.err="Não deu pra carregar a lista agora. Tente de novo daqui a pouco."}render()}
