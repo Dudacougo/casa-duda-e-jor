@@ -148,6 +148,8 @@ const fim=g=>addM(ini(g),Math.max(1,+g.parcelas||1)-1);
 const devidoMes=(g,ym)=>ym>=ini(g)&&ym<=fim(g)?parcela(g):0;
 const restante=g=>{const cur=curYM();let t=0,ym=ini(g);for(let i=0;i<(+g.parcelas||1);i++){if(ym>=cur)t+=parcela(g);ym=addM(ym,1)}return t};
 const saldo=()=>S.caixinha.reduce((t,m)=>t+(m.tipo==="Retirada"?-1:1)*money(m.valor),0);
+const qtd=i=>Math.max(1,parseInt(i.qtd)||1),totItem=i=>money(i.preco)*qtd(i);
+const precoTxt=i=>!i.preco?"sem preço":qtd(i)>1?`${qtd(i)}x ${brl(money(i.preco))} = ${brl(totItem(i))}`:brl(money(i.preco));
 const pronto=i=>i.status&&i.status!=="falta";
 /* repetidos */
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
@@ -180,19 +182,19 @@ function itemCard(i){
   const meta=[i.loja,RN[i.comodo],i.obs].filter(Boolean).map(esc).join(" · ");
   const seg=`<span class="seg" role="group" aria-label="Status">${Object.entries(ST).map(([k,n])=>`<button class="${k==="presente"?"pr":k==="comprado"?"co":""}" data-act="st" data-st="${k}" data-id="${esc(i.id)}" aria-pressed="${(i.status||"falta")===k}">${n}</button>`).join("")}</span>`;
   const ph=safeUrl(i.imagem)?`<img class="ph" src="${esc(i.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
-  return `<div class="it st-${esc(i.status)}"><div style="display:flex;justify-content:space-between;gap:8px"><div style="display:flex;gap:12px;align-items:flex-start">${ph}<div class="nm">${nm}</div></div>${tools("itens",i.id)}</div><div class="meta">${meta}${i.prioridade==="Essencial"?' <span class="tag">essencial</span>':""}${i.ganhamos?' <span class="tag">já ganhamos</span>':""}</div><div class="foot"><span class="price">${i.preco?brl(money(i.preco)):"sem preço"}</span>${seg}</div></div>`;
+  return `<div class="it st-${esc(i.status)}"><div style="display:flex;justify-content:space-between;gap:8px"><div style="display:flex;gap:12px;align-items:flex-start">${ph}<div class="nm">${nm}</div></div>${tools("itens",i.id)}</div><div class="meta">${meta}${i.prioridade==="Essencial"?' <span class="tag">essencial</span>':""}${i.ganhamos?' <span class="tag">já ganhamos</span>':""}</div><div class="foot"><span class="price">${esc(precoTxt(i))}</span>${seg}</div></div>`;
 }
 function casaTabs(ex){return `<h1>A casa</h1><div class="subtabs" style="margin-top:14px"><button class="chip" data-go="casa" aria-pressed="${!ex}">Cômodos</button><button class="chip" data-go="casa-extras" aria-pressed="${ex}">Extras e bobeirinhas</button></div>`}
 function vCasa(){
   const room=H().startsWith("casa-")?H().slice(5):"";
   if(room&&RN[room]){
     const ri=S.itens.filter(i=>(i.comodo||"geral")===room).sort((a,b)=>(pronto(a)?1:0)-(pronto(b)?1:0));
-    const falta=ri.filter(i=>!pronto(i)).reduce((t,i)=>t+money(i.preco),0);
+    const falta=ri.filter(i=>!pronto(i)).reduce((t,i)=>t+totItem(i),0);
     const ex=room==="extras";
     return `${ex?casaTabs(true):`<button class="back" data-go="casa">← Todos os cômodos</button><div class="top"><h1>${RN[room]}</h1></div>`}<p class="how">${ex?"Decoração, velinhas, quadrinhos e aquelas bobeirinhas que ninguém precisa mas todo mundo quer. ":""}${ri.length?`${ri.filter(pronto).length} de ${ri.length} itens garantidos. Ainda falta comprar ${brl(falta)}.`:""} Troque o status direto no cartão.</p>${dupBanner()}
     ${ri.length?`<div class="items">${ri.map(itemCard).join("")}</div>`:`<div class="empty"><h3>${ex?"Nenhuma bobeirinha ainda":"Ecoando de tão vazio"}</h3>Toque em <b>+ Colar link</b> pra adicionar o primeiro item${ex?" fofo":""} de ${RN[room]}.</div>`}`;
   }
-  const falta=S.itens.filter(i=>!pronto(i)).reduce((t,i)=>t+money(i.preco),0);
+  const falta=S.itens.filter(i=>!pronto(i)).reduce((t,i)=>t+totItem(i),0);
   return `${casaTabs(false)}<p class="how">Escolham um cômodo e vejam o que falta pra ele deixar de ser só eco. Pra adicionar, toquem em <b>+ Colar link</b>: nome, loja e cômodo se preenchem sozinhos (é quase mágica). Falta comprar ${brl0(falta)} no total.</p>${dupBanner()}
   <div class="rooms">${ROOMS.filter(r=>r[0]!=="extras").map(([k,n])=>{const ri=S.itens.filter(i=>(i.comodo||"geral")===k),d=ri.filter(pronto).length;
     return `<button class="room" data-go="casa-${k}"><strong>${n}</strong><small>${ri.length?d+" de "+ri.length+" itens garantidos":"nenhum item ainda"}</small><span class="bar"><i style="width:${pct(d,ri.length)}%"></i></span></button>`}).join("")}</div>`;
@@ -205,7 +207,7 @@ function vPresentes(sub){
     const L=S.itens.filter(i=>i.status==="presente"&&!i.ganhamos);
     if(!guest())h+=`<p class="how" style="margin-top:-8px">Tudo que estiver marcado como <b>Presente</b> na casa aparece aqui. Chegou o presente? Toquem em <b>Ganhamos!</b> e comemorem.</p><div class="banner"><span>Pra mandar pros convidados, usem este link. Ele abre sem senha e mostra só a lista de presentes, sem valores de gastos nem porquinho:</span><button class="btn sm" data-act="copy" data-v="${esc(share)}">Copiar link dos convidados</button></div>`;
     if(!L.length)return h+`<div class="empty"><h3>${guest()?"Todos os presentes já foram dados":"Nenhum presente na lista"}</h3>${guest()?"Muito obrigada!":"Na Casa, marquem um item como Presente. Os padrinhos agradecem a dica."}</div>`;
-    return h+`<div class="list">${L.map(i=>{const u=safeUrl(i.link);const ph=safeUrl(i.imagem)?`<img class="ph" src="${esc(i.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";return `<div class="ln"><div style="display:flex;gap:12px;align-items:center">${ph}<div><div class="t">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(i.nome)}</a>`:esc(i.nome)}</div><div class="s">${esc([RN[i.comodo],i.loja,i.obs].filter(Boolean).join(" · "))}</div></div></div><div class="v"><b>${i.preco?brl(money(i.preco)):""}</b></div>${guest()?"":`<button class="btn sm" data-act="ganhei" data-id="${esc(i.id)}">Ganhamos!</button>`}</div>`}).join("")}</div>`;
+    return h+`<div class="list">${L.map(i=>{const u=safeUrl(i.link);const ph=safeUrl(i.imagem)?`<img class="ph" src="${esc(i.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";return `<div class="ln"><div style="display:flex;gap:12px;align-items:center">${ph}<div><div class="t">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(i.nome)}</a>`:esc(i.nome)}</div><div class="s">${esc([RN[i.comodo],i.loja,i.obs].filter(Boolean).join(" · "))}</div></div></div><div class="v"><b>${i.preco?esc(precoTxt(i)):(qtd(i)>1?qtd(i)+" unidades":"")}</b></div>${guest()?"":`<button class="btn sm" data-act="ganhei" data-id="${esc(i.id)}">Ganhamos!</button>`}</div>`}).join("")}</div>`;
   }
   const L=S.itens.filter(i=>i.status==="presente"&&i.ganhamos).sort((a,b)=>(b.dataGanho||"").localeCompare(a.dataGanho||""));
   const f=L.filter(i=>!i.agradeci).length;
@@ -277,7 +279,7 @@ function render(){
 
 /* ----- formulários ----- */
 const SCHEMA={
-  itens:[["nome","Nome do item","text","full"],["link","Link","url","full"],["loja","Loja","text"],["preco","Preço (R$)","money"],["comodo","Cômodo","sel",ROOMS],["status","Status","sel",Object.entries(ST)],["prioridade","Prioridade","sel",["Essencial","Pode esperar"]],["obs","Observação (cor, tamanho…)","text"],["imagem","Foto (link da imagem, opcional)","url","full"]],
+  itens:[["nome","Nome do item","text","full"],["link","Link","url","full"],["loja","Loja","text"],["preco","Preço de cada um (R$)","money"],["qtd","Quantidade","num"],["comodo","Cômodo","sel",ROOMS],["status","Status","sel",Object.entries(ST)],["prioridade","Prioridade","sel",["Essencial","Pode esperar"]],["obs","Observação (cor, tamanho…)","text"],["imagem","Foto (link da imagem, opcional)","url","full"]],
   gastos:[["item","O que compraram","text","full"],["data","Data da compra","date"],["comodo","Cômodo","sel",ROOMS],["loja","Loja","text"],["total","Valor total (R$)","money"],["pagamento","Forma de pagamento","sel",PAY],["parcelas","Nº de parcelas","num"],["inicio","1ª parcela em","month"],["quem","Quem pagou","sel",WHO]],
   mudanca:[["desc","Descrição","text","full"],["categoria","Categoria","sel",MUDCAT],["valor","Valor (R$)","money"],["data","Data","date"],["quem","Quem pagou","sel",WHO],["situacao","Situação","sel",["Previsto","Pago"]]],
   caixinha:[["tipo","Tipo","sel",["Depósito","Retirada"]],["valor","Valor (R$)","money"],["data","Data","date"],["quem","Quem","sel",WHO],["motivo","Motivo","text","full"]]};
@@ -299,7 +301,7 @@ async function save(c,data,id){
   try{if(id)await db.collection(c).doc(id).update(data);else await db.collection(c).add({...data,criado:Date.now()});return true}
   catch(e){toast(e&&e.code==="auth"?"Precisa da senha da casa pra salvar.":"Não deu pra salvar agora. Confiram a internet e tentem de novo.");return false}
 }
-function askGasto(i){toast("Comprado! Bora anotar antes que a fatura lembre por vocês?");openForm("gastos",{item:i.nome,comodo:i.comodo,loja:i.loja,total:i.preco||"",data:today(),pagamento:"Crédito",parcelas:1,inicio:curYM(),quem:"Nós duas"})}
+function askGasto(i){toast("Comprado! Bora anotar antes que a fatura lembre por vocês?");openForm("gastos",{item:i.nome,comodo:i.comodo,loja:i.loja,total:i.preco?totItem(i):"",data:today(),pagamento:"Crédito",parcelas:1,inicio:curYM(),quem:"Nós duas"})}
 $("#mf").addEventListener("submit",async e=>{e.preventDefault();if(!F)return;const fd=new FormData(e.target),btn=e.submitter;if(btn)btn.disabled=true;let ok=false;
   if(F.c==="_link"){close();return fromLink(String(fd.get("u")||"").trim())}
   if(F.c==="_gift"){ok=await save("itens",{ganhamos:true,deQuem:String(fd.get("deQuem")).trim(),dataGanho:fd.get("dataGanho")||today(),agradeci:false},F.id);if(ok){close();toast("Oba! Mais um presente na conta.")}}
@@ -312,7 +314,7 @@ $("#mf").addEventListener("submit",async e=>{e.preventDefault();if(!F)return;con
   if(!ok&&btn)btn.disabled=false;
 });
 
-function dupCard(x,lab){return `<div class="it"><span class="tag" style="align-self:flex-start">${lab}</span><div class="nm">${esc(x.nome)}</div><div class="meta">${esc([x.loja,RN[x.comodo],ST[x.status]].filter(Boolean).join(" · "))}</div><div class="price">${x.preco?brl(money(x.preco)):"sem preço"}</div></div>`}
+function dupCard(x,lab){return `<div class="it"><span class="tag" style="align-self:flex-start">${lab}</span><div class="nm">${esc(x.nome)}</div><div class="meta">${esc([x.loja,RN[x.comodo],ST[x.status]].filter(Boolean).join(" · "))}</div><div class="price">${esc(precoTxt(x))}</div></div>`}
 function openDup(a,b,novo){F={c:"_dup",a,b,novo};$("#mt").textContent=novo?"Opa, déjà vu!":"Será que é gêmeo?";
   $("#mf").innerHTML=`<p class="full how" style="margin:0">${novo?"Parece que esse item já tá na lista. Qual fica?":"Esses dois parecem ser a mesma coisa. Só tem espaço pra um?"}</p><div class="full dups">${dupCard(a,novo?"Já estava na lista":"Item 1")}${dupCard(b,novo?"O novo":"Item 2")}</div><div class="act"><button type="button" class="btn soft" data-act="dk" data-k="a">Fica o ${novo?"que já tinha":"item 1"}</button><button type="button" class="btn soft" data-act="dk" data-k="b">Fica o ${novo?"novo":"item 2"}</button><button type="button" class="btn line" data-act="dk" data-k="both">São diferentes, manter os dois</button></div>`;show()}
 async function addTo(c,o){if(!db){toast(S.err||"Ainda carregando, tenta de novo em um segundinho.");return null}try{return await db.collection(c).add({...o,criado:Date.now()})}catch(e){toast("Não deu pra salvar agora. Tente de novo.");return null}}
